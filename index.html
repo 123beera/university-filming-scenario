@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سيناريو التصوير — جولة الجامعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#071018;--teal:#0d4d5c;--deep:#0a3d52;--sea:#2a8ba3;--gold:#c9a84c;--gold-l:#f0e0a8;--foam:#d8ecf0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;direction:rtl;text-align:right;background:var(--ink);color:#e6eef0;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 28px;position:relative;overflow:hidden;background:radial-gradient(ellipse 100% 80% at 50% 25%,#0d4d5c 0%,#071018 70%);}
+.hero::before{content:'';position:absolute;inset:0;opacity:.5;background:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(42,139,163,.25),transparent 60%);}
+.wave{position:absolute;bottom:0;left:0;width:100%;opacity:.12;}
+.crest{font-size:50px;margin-bottom:20px;position:relative;z-index:2;animation:f 1.2s ease both;}
+.kick{position:relative;z-index:2;font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;font-weight:600;animation:f 1s ease both;}
+.htitle{position:relative;z-index:2;font-family:'Amiri',serif;font-size:clamp(38px,8vw,76px);font-weight:700;color:#fff;line-height:1.2;text-shadow:0 6px 40px rgba(0,0,0,.6);margin-bottom:14px;animation:r 1.2s ease both;}
+.htitle span{background:linear-gradient(180deg,var(--gold-l),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hsub{position:relative;z-index:2;font-size:clamp(15px,3vw,19px);color:rgba(255,255,255,.65);font-family:'Amiri',serif;font-style:italic;max-width:600px;line-height:2;margin-bottom:34px;animation:r 1.4s ease both;}
+.specs{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:f 1.8s ease both;}
+.spec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:7px;}
+
+/* QUICK TIPS BAR */
+.tips{background:#040a0f;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:30px 28px;}
+.tips-wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+.tip{display:flex;gap:12px;align-items:flex-start;}
+.tip .i{font-size:22px;flex-shrink:0;}
+.tip .h{font-size:14px;color:var(--gold-l);font-weight:700;margin-bottom:3px;}
+.tip .p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;}
+
+/* SCENE */
+.scene{padding:60px 0;}
+.wrap{max-width:860px;margin:0 auto;padding:0 26px;}
+.tag{display:inline-flex;align-items:center;gap:10px;background:rgba(13,77,92,.5);border:1px solid rgba(201,168,76,.25);border-radius:30px;padding:7px 20px;font-size:12px;color:var(--gold-l);letter-spacing:1px;margin-bottom:18px;font-weight:600;}
+.stitle{font-family:'Amiri',serif;font-size:clamp(24px,5vw,36px);color:#fff;line-height:1.35;margin-bottom:6px;}
+.ssub{font-size:14px;color:rgba(255,255,255,.42);}
+.sep{width:70px;height:3px;background:linear-gradient(90deg,var(--gold),var(--sea));border-radius:2px;margin:14px 0 32px;}
+
+.shot{background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;margin-bottom:22px;position:relative;overflow:hidden;opacity:0;transform:translateY(26px);transition:all .7s cubic-bezier(.2,.7,.2,1);}
+.shot.in{opacity:1;transform:translateY(0);}
+.shot::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold),var(--sea));}
+.shot-top{display:flex;align-items:center;gap:13px;margin-bottom:16px;flex-wrap:wrap;}
+.shot-no{width:46px;height:46px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,var(--deep),var(--sea));display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:19px;font-weight:700;color:var(--gold-l);border:1px solid rgba(201,168,76,.3);}
+.shot-name{font-size:17px;font-weight:700;color:#fff;}
+.shot-time{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:3px 12px;font-size:11px;color:var(--gold);margin-right:auto;}
+
+.block{margin-bottom:14px;}
+.bh{font-size:11px;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.bh.g{color:#9fd8c8;}.bh.b{color:#8bc4d8;}
+.visual{font-size:15px;color:rgba(255,255,255,.74);line-height:2.05;}
+.do-list{list-style:none;margin-top:4px;}
+.do-list li{font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.95;padding-right:22px;position:relative;margin-bottom:5px;}
+.do-list li::before{content:'🎬';position:absolute;right:0;top:3px;font-size:12px;}
+
+.say{background:#040a0f;border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:18px 22px;margin-top:12px;}
+.say .t{font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+.say .x{font-family:'Amiri',serif;font-size:17px;color:var(--gold-l);line-height:2.2;font-style:italic;}
+
+.cam{display:flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,255,255,.42);font-style:italic;margin-top:12px;padding:9px 13px;background:rgba(255,255,255,.025);border-radius:8px;}
+
+/* END SHOT highlight */
+.end-shot::before{background:linear-gradient(180deg,#fff,var(--gold));}
+
+/* CLOSE */
+.close{background:radial-gradient(ellipse 100% 80% at 50% 50%,#0d4d5c,#040a0f 75%);text-align:center;padding:80px 30px;}
+.close .c{font-size:48px;margin-bottom:20px;}
+.close .t{font-family:'Amiri',serif;font-size:clamp(22px,4vw,34px);color:#fff;line-height:1.6;}
+.close .t span{color:var(--gold-l);}
+
+/* CHECKLIST */
+.check-scene{background:#040a0f;}
+.note{background:rgba(13,77,92,.2);border:1px solid rgba(255,255,255,.08);border-right:4px solid var(--sea);border-radius:0 16px 16px 0;padding:24px 26px;margin-bottom:18px;}
+.note.gold{border-right-color:var(--gold);}
+.note h4{font-size:15px;color:var(--gold-l);margin-bottom:11px;display:flex;align-items:center;gap:9px;}
+.note ul{list-style:none;}
+.note li{font-size:14px;color:rgba(255,255,255,.7);line-height:2;padding-right:20px;position:relative;}
+.note li::before{content:'✓';position:absolute;right:0;top:2px;color:var(--sea);font-weight:700;}
+
+@keyframes f{from{opacity:0;}to{opacity:1;}}
+@keyframes r{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+@media print{body{background:#fff;color:#000;}body::after{display:none;}.shot{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="crest">🌊</div>
+  <div class="kick">سيناريو تصوير — جولة الجامعة</div>
+  <h1 class="htitle">من باب الكلية<br><span>إلى يوم التخرّج</span></h1>
+  <p class="hsub">دليل تصوير بسيط وكامل — كل لقطة، وما تقولينه فيها، وصولاً إلى وعدِ التخرّج</p>
+  <div class="specs">
+    <div class="spec">⏱️ المدة: دقيقة — دقيقة ونصف</div>
+    <div class="spec">🎬 5 لقطات</div>
+    <div class="spec">👜 عباية + بالطو + لبس تخرج</div>
+  </div>
+</section>
+
+<!-- QUICK TIPS -->
+<section class="tips">
+  <div class="tips-wrap">
+    <div class="tip"><div class="i">📱</div><div><div class="h">وضع التصوير</div><div class="p">صوّري أفقي (Landscape) بأعلى جودة، ويفضّل 4K إن أمكن.</div></div></div>
+    <div class="tip"><div class="i">🕐</div><div><div class="h">أفضل وقت</div><div class="p">نهاراً مع إضاءة طبيعية — قرب نافذة أو في ممر مضيء.</div></div></div>
+    <div class="tip"><div class="i">🤚</div><div><div class="h">ثبات الكاميرا</div><div class="p">امشي ببطء وثبات، أو استعيني بشخص يصوّر، أو حامل (ستابلايزر).</div></div></div>
+    <div class="tip"><div class="i">🔁</div><div><div class="h">كرّري اللقطة</div><div class="p">صوّري كل مشهد 2–3 مرات لنختار الأفضل لاحقاً.</div></div></div>
+  </div>
+</section>
+
+<!-- SHOT 1 -->
+<section class="scene">
+  <div class="wrap">
+    <div class="tag">🎬 اللقطة ١ — الافتتاح</div>
+    <h2 class="stitle">الدخول من باب الكلية</h2>
+    <p class="ssub">باللبس: العباية — حوالي 12 ثانية</p>
+    <div class="sep"></div>
+    <div class="shot" data-in>
+      <div class="shot-top"><div class="shot-no">١</div><div class="shot-name">باب كلية علوم البحار</div><span class="shot-time">~12 ثانية</span></div>
+
+      <div class="block"><div class="bh b">الصورة</div>
+        <p class="visual">تقفين أمام باب الكلية أو لافتة اسم الكلية (إن وُجدت). تدخلين من الباب بالعباية، تمشين بثقة وهدوء داخل المدخل. الكاميرا أمامك تتراجع قليلاً وأنت تتقدّمين — أو تصوّرك من الخلف ثم تلتفّ لجهة وجهك.</p>
+      </div>
+
+      <div class="block"><div class="bh g">ماذا تفعلين بالضبط</div>
+        <ul class="do-list">
+          <li>قفي لحظة عند الباب، انظري للأعلى نحو اسم الكلية</li>
+          <li>ادخلي بخطوات ثابتة وابتسامة هادئة</li>
+          <li>صوّري لقطة قريبة لليد وهي تفتح الباب أو تلمس اللافتة</li>
+        </ul>
+      </div>
+
+      <div class="say"><div class="t">🎙️ تقولينها (صوت فقط — لا يلزم تحريك الشفاه)</div>
+        <div class="x">« كل صباح أدخل من هذا الباب... وكل صباح أتذكّر أن رحلتي بدأت من بابٍ أصغر بكثير. »</div>
+      </div>
+
+      <div class="cam">🎥 نصيحة: امشي ببطء — الحركة الهادئة تبدو أجمل في الفيديو</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT 2 -->
+<section class="scene" style="background:linear-gradient(180deg,#071018,#040a0f);">
+  <div class="wrap">
+    <div class="tag">🎬 اللقطة ٢ — المختبر</div>
+    <h2 class="stitle">في المختبر — البالطو الأبيض</h2>
+    <p class="ssub">باللبس: البالطو الأبيض — حوالي 20 ثانية</p>
+    <div class="sep"></div>
+    <div class="shot" data-in>
+      <div class="shot-top"><div class="shot-no">٢</div><div class="shot-name">مقتطفات من العمل</div><span class="shot-time">~20 ثانية</span></div>
+
+      <div class="block"><div class="bh b">الصورة</div>
+        <p class="visual">داخل مختبر علوم البحار بالبالطو الأبيض. لقطات قصيرة متتابعة (كل واحدة 3–4 ثوانٍ) تُظهرك وأنت تعملين. إضاءة المختبر تكفي، ويفضّل لقطات قريبة لليدين والأدوات.</p>
+      </div>
+
+      <div class="block"><div class="bh g">صوّري هذه اللقطات القصيرة</div>
+        <ul class="do-list">
+          <li>تلبسين القفازات (لقطة قريبة لليدين)</li>
+          <li>ترفعين أنبوب اختبار أو عيّنة ماء بحر نحو الضوء وتتأمّلينها</li>
+          <li>تنظرين في المجهر، ثم ترفعين رأسك وتبتسمين</li>
+          <li>تكتبين ملاحظة في الدفتر أو الجهاز</li>
+          <li>لقطة واسعة تُظهر المختبر من حولك</li>
+        </ul>
+      </div>
+
+      <div class="say"><div class="t">🎙️ تقولينها</div>
+        <div class="x">« هنا أدرس البحر — كائناته، وأسراره، وكيف نحميه. هذا البالطو الأبيض حلمٌ صار حقيقة. »</div>
+      </div>
+
+      <div class="cam">🎥 نصيحة: اللقطات القريبة لليدين والأدوات تعطي إحساساً احترافياً — أكثري منها</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT 3 -->
+<section class="scene">
+  <div class="wrap">
+    <div class="tag">🎬 اللقطة ٣ — الأقسام</div>
+    <h2 class="stitle">جولة في أرجاء الكلية</h2>
+    <p class="ssub">باللبس: البالطو أو العباية — حوالي 15 ثانية</p>
+    <div class="sep"></div>
+    <div class="shot" data-in>
+      <div class="shot-top"><div class="shot-no">٣</div><div class="shot-name">ممرات وقاعات</div><span class="shot-time">~15 ثانية</span></div>
+
+      <div class="block"><div class="bh b">الصورة</div>
+        <p class="visual">لقطات سريعة تُظهر الحياة الجامعية حولك — الممرات، القاعات، أحواض العيّنات البحرية إن وُجدت، أو أي ركن مميّز في الكلية. أنت تمشين أو تقفين متأمّلة.</p>
+      </div>
+
+      <div class="block"><div class="bh g">اختاري ما يتوفّر منها</div>
+        <ul class="do-list">
+          <li>تمشين في ممر مضيء (لقطة من الخلف جميلة هنا)</li>
+          <li>تقفين أمام أحواض أو عيّنات بحرية إن وُجدت</li>
+          <li>لقطة لك وأنت تنظرين من نافذة أو شرفة</li>
+        </ul>
+      </div>
+
+      <div class="say"><div class="t">🎙️ تقولينها</div>
+        <div class="x">« كل ركنٍ هنا علّمني شيئاً... وكل يومٍ يقرّبني خطوة من حلمي. »</div>
+      </div>
+
+      <div class="cam">🎥 نصيحة: اللقطة من الخلف وأنت تمشين في الممر من أجمل اللقطات</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT 4 -->
+<section class="scene" style="background:linear-gradient(180deg,#040a0f,#071018);">
+  <div class="wrap">
+    <div class="tag">🎬 اللقطة ٤ — المكتبة</div>
+    <h2 class="stitle">في المكتبة <span style="font-size:14px;color:rgba(255,255,255,.4);">(إن وُجدت)</span></h2>
+    <p class="ssub">باللبس: العباية — حوالي 12 ثانية</p>
+    <div class="sep"></div>
+    <div class="shot" data-in>
+      <div class="shot-top"><div class="shot-no">٤</div><div class="shot-name">بين الكتب</div><span class="shot-time">~12 ثانية</span></div>
+
+      <div class="block"><div class="bh b">الصورة</div>
+        <p class="visual">في المكتبة بين الرفوف. لقطات هادئة تُظهر شغفك بالعلم. إن لم تتوفّر مكتبة، يمكن تجاوز هذه اللقطة أو استبدالها بقاعة دراسة.</p>
+      </div>
+
+      <div class="block"><div class="bh g">ماذا تفعلين</div>
+        <ul class="do-list">
+          <li>تمشين بين رفوف الكتب وتمرّرين يدك عليها</li>
+          <li>تسحبين كتاباً وتفتحينه</li>
+          <li>تجلسين على طاولة وتقرئين (لقطة جانبية)</li>
+        </ul>
+      </div>
+
+      <div class="say"><div class="t">🎙️ تقولينها</div>
+        <div class="x">« في كل كتابٍ هنا صوتٌ يقول لي: تعلّمي، ثم علّمي غيرك. »</div>
+      </div>
+
+      <div class="cam">🎥 نصيحة: إن لم توجد مكتبة، تخطّي هذه اللقطة — لا مشكلة</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT 5 — END -->
+<section class="scene">
+  <div class="wrap">
+    <div class="tag">⭐ اللقطة ٥ — الختام والتعهّد</div>
+    <h2 class="stitle">الخروج بلبس التخرّج — والوعد</h2>
+    <p class="ssub">باللبس: زي التخرج كامل مع القبعة — حوالي 25 ثانية</p>
+    <div class="sep"></div>
+    <div class="shot end-shot" data-in>
+      <div class="shot-top"><div class="shot-no">٥</div><div class="shot-name">من نفس الباب</div><span class="shot-time">~25 ثانية</span></div>
+
+      <div class="block"><div class="bh b">الصورة — الأهم</div>
+        <p class="visual"><strong>تخرجين من نفس باب الكلية الذي دخلتِ منه في اللقطة الأولى — لكن هذه المرة بزي التخرّج الكامل وقبعة التخرج.</strong> هذه اللقطة هي قفلة الفيديو وأهم لحظة فيه — هنا تقطعين وعدكِ وأنتِ تخاطبين الكاميرا مباشرة. لقطة واسعة تُظهرك خارجة من الباب نحو الضوء، ثم لقطة أقرب لوجهك أثناء الوعد.</p>
+      </div>
+
+      <div class="block"><div class="bh g">ماذا تفعلين بالضبط</div>
+        <ul class="do-list">
+          <li>اخرجي من الباب بزي التخرج بخطوات واثقة نحو الكاميرا</li>
+          <li>قفي، وأمسكي القبعة بكلتا يديك وانظري إليها لحظة</li>
+          <li>ابدئي الكلام وأنتِ تنظرين للقبعة (الجزء الأول)</li>
+          <li>عند جملة الوعد: ارفعي عينيك مباشرةً إلى الكاميرا وأكملي بثقة</li>
+          <li>في النهاية: ارفعي القبعة عالياً ثم ارميها في الهواء وانظري للأعلى</li>
+        </ul>
+      </div>
+
+      <div class="say"><div class="t">🎙️ تقولينها كاملة — تنظرين للقبعة ثم للكاميرا عند الوعد</div>
+        <div class="x">
+          « سموّ الوالد... صاحب السمو الشيخ الدكتور سلطان بن محمد القاسمي،<br><br>
+          دخلتُ بدايتي طفلةً لا أعرف شيئاً، وها أنا اليوم على أعتاب أن أصير عالِمة.<br><br>
+          أرفع هذه القبعة باسمك، وأقطع لك وعداً — لا بالكلام، بل بالعمر كلّه:<br><br>
+          <strong style="color:#fff;">سأتخرّج... ولن أتخرّج وحدي — سأعود مَنارةً تُضيء لأطفالٍ آخرين، كما أضأتَ أنت طريقي.</strong><br><br>
+          أعدك أن أردّ الجميل عِلماً يخدم الشارقة، وبحثاً يحمي بحارها، وقلباً يبقى وفيّاً للبدايةِ التي صنعتها. »
+        </div>
+      </div>
+
+      <div class="cam">🎥 نصيحة: النقلة من النظر للقبعة إلى النظر للكاميرا عند الوعد هي أهم لحظة — تمرّني عليها. وصوّري رمي القبعة مرتين على الأقل، ويفضّل بالتصوير البطيء (Slow-mo)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="scene check-scene">
+  <div class="wrap">
+    <div class="tag">✅ قبل ما تبدئين</div>
+    <h2 class="stitle">قائمة سريعة</h2>
+    <div class="sep"></div>
+
+    <div class="note gold">
+      <h4>👜 الملابس الثلاثة (جهّزيها معك)</h4>
+      <ul>
+        <li>العباية — للدخول، الجولة، والمكتبة</li>
+        <li>البالطو الأبيض — لمشهد المختبر</li>
+        <li>زي التخرج الكامل + القبعة — لمشهد الخروج الأخير</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h4>📋 ترتيب التصوير المقترح</h4>
+      <ul>
+        <li>صوّري كل اللقطات بالعباية أولاً (الدخول، الجولة، المكتبة)</li>
+        <li>ثم بدّلي للبالطو وصوّري المختبر</li>
+        <li>وأخيراً بدّلي لزي التخرج وصوّري لقطة الخروج</li>
+        <li>كرّري كل لقطة 2–3 مرات</li>
+        <li>أرسلي كل المقاطع كما هي — أنا أرتّبها وأنسّقها لاحقاً</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h4>🎙️ ملاحظة عن الكلام</h4>
+      <ul>
+        <li>جُمل اللقطات ١ إلى ٤ اختيارية — تقدرين تسجّلينها بصوتك منفصلة أو نضيفها لاحقاً</li>
+        <li>أما كلمة الوعد في اللقطة الأخيرة فهي الأهم — احفظيها وقوليها بصوتك وأنتِ ظاهرة، لأنها قلب الفيديو</li>
+        <li>تمرّني على الوعد عدة مرات قبل التصوير حتى يخرج طبيعياً وبثقة</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="c">🎓</div>
+  <div class="t">من الباب... إلى الباب —<br><span>والقبعة في السماء.</span></div>
+</section>
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('[data-in]').forEach((el,i)=>{el.style.transitionDelay=(i%3*.08)+'s';io.observe(el);});
+</script>
+</body>
+</html>
